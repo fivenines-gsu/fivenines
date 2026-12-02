@@ -11,7 +11,7 @@
   --color-amber: #ffc857;
   --color-red: #ff5d6c;
   --color-text: #e6edf3;
-  --color-dim: #8b9aa7;
+  --color-dim: #a3b1bd;
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
@@ -28,14 +28,71 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* subtle grid + glow backdrop for the hero */
+/* faint grid over the animated backdrop */
 .hero-bg {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+}
+
+/* liquid glass: mostly clear, light blur, bright rim; Chromium also bends
+   the backdrop through an SVG displacement filter (see App.jsx) */
+.glass,
+.glass-bar {
+  position: relative;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.012) 50%, rgba(255, 255, 255, 0.04));
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(6px) saturate(160%) brightness(1.08);
+  backdrop-filter: blur(6px) saturate(160%) brightness(1.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
+    inset 0 -10px 24px -14px rgba(255, 255, 255, 0.18),
+    0 12px 40px rgba(0, 0, 0, 0.3);
+}
+html.warp .glass {
+  -webkit-backdrop-filter: blur(3px) url(#lg-warp) saturate(165%) brightness(1.1);
+  backdrop-filter: blur(3px) url(#lg-warp) saturate(165%) brightness(1.1);
+}
+.glass-bar {
+  border-width: 0 0 1px 0;
+  border-radius: 0;
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.12), 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
   background:
-    radial-gradient(60% 50% at 50% 0%, rgba(61, 255, 143, 0.12), transparent 70%),
-    linear-gradient(rgba(26, 36, 46, 0.55) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(26, 36, 46, 0.55) 1px, transparent 1px);
-  background-size: 100% 100%, 44px 44px, 44px 44px;
-  mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+    radial-gradient(120% 55% at 12% -12%, rgba(255, 255, 255, 0.2), transparent 55%),
+    radial-gradient(90% 50% at 100% 110%, rgba(255, 255, 255, 0.1), transparent 60%);
+}
+.glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.13), transparent 65%);
+}
+.glass:hover::after { opacity: 1; }
+
+@media (max-width: 767px), (pointer: coarse) {
+  .glass, .glass-bar {
+    -webkit-backdrop-filter: blur(4px) saturate(150%);
+    backdrop-filter: blur(4px) saturate(150%);
+  }
+  .glass::after { display: none; }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass, .glass-bar { background: rgba(16, 23, 30, 0.9); }
 }
 
 .glow {

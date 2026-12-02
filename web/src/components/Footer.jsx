@@ -1,4 +1,5 @@
 import { config } from "../config";
+import Uptime from "./Uptime";
 
 export default function Footer() {
   return (
@@ -10,6 +11,7 @@ export default function Footer() {
             Cloud Native &amp; Systems Engineering Society. A proposed student organization at Georgia State University,
             Atlanta Campus.
           </p>
+          <div className="mt-4"><Uptime /></div>
         </div>
         <div className="max-w-md space-y-2 text-xs">
           {config.githubUrl && (
