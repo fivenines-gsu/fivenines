@@ -1,0 +1,54 @@
+# Five Nines - Lab 01: containerized game server (BASELINE stack)
+#
+#   docker compose up -d --build            # start game server + monitoring
+#   docker compose --profile loadtest run --rm loadtest --clients 100 --pps 30 --duration 30
+#   docker compose down -v
+#
+# This baseline is intentionally NOT hardened. Week 1 task: load-test it,
+# find the weak spots, then apply docker-compose.hardened.yml:
+#   docker compose -f docker-compose.yml -f docker-compose.hardened.yml up -d --build
+
+services:
+  gameserver:
+    build: ./game-server
+    container_name: fn-gameserver
+    ports:
+      - "27015:27015/udp"
+      - "9100:9100"        # metrics (exposed for convenience; think about that in hardening)
+    environment:
+      TICK_RATE: "20"
+      RATE_LIMIT_PPS: "0"  # 0 = no rate limiting in baseline
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    container_name: fn-prometheus
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "9090:9090"
+    depends_on:
+      - gameserver
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:11.3.0
+    container_name: fn-grafana
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin   # default creds on purpose: a hardening finding
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports:
+      - "3000:3000"
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
+  loadtest:
+    build: ./loadtest
+    profiles: ["loadtest"]
+    depends_on:
+      - gameserver

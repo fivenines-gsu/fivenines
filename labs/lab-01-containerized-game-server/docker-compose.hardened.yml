@@ -1,0 +1,46 @@
+# Hardening override for Lab 01. Apply on top of the baseline:
+#   docker compose -f docker-compose.yml -f docker-compose.hardened.yml up -d --build
+#
+# Each change maps to an item in hardening/CHECKLIST.md. Read the checklist,
+# try to make the changes yourself first, then compare with this file.
+#
+# Note: Compose "ports" lists merge across files, so metrics/Prometheus/Grafana
+# bindings are tightened in the base file's published ports by using !override
+# (Compose v2.24+). If your Compose is older, edit the base file instead.
+
+services:
+  gameserver:
+    environment:
+      RATE_LIMIT_PPS: "200"          # per-source packet budget
+    user: "10001:10001"              # run as non-root
+    read_only: true                  # immutable root filesystem
+    cap_drop: ["ALL"]                # no Linux capabilities needed for a UDP port > 1024
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    mem_limit: 256m
+    cpus: 0.5
+    ports: !override
+      - "27015:27015/udp"            # only the game port is published
+    expose:
+      - "9100"                       # metrics reachable on the compose network only
+
+  prometheus:
+    ports: !override
+      - "127.0.0.1:9090:9090"        # loopback only
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt:
+      - no-new-privileges:true
+
+  grafana:
+    ports: !override
+      - "127.0.0.1:3000:3000"        # loopback only
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?set GRAFANA_ADMIN_PASSWORD in .env}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+    cap_drop: ["ALL"]
+    security_opt:
+      - no-new-privileges:true

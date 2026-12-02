@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run build
+
+  labs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Compose files
+        working-directory: labs/lab-01-containerized-game-server
+        run: |
+          docker compose config -q
+          GRAFANA_ADMIN_PASSWORD=ci docker compose -f docker-compose.yml -f docker-compose.hardened.yml config -q
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Smoke test game server and load tester
+        working-directory: labs/lab-01-containerized-game-server
+        run: |
+          pip install -r game-server/requirements.txt
+          GAME_PORT=28015 METRICS_PORT=9199 python game-server/server.py &
+          sleep 2
+          python loadtest/udp_stress.py --host 127.0.0.1 --port 28015 --clients 10 --pps 10 --duration 3
+          curl -sf localhost:9199/metrics | grep -q game_packets_received_total
