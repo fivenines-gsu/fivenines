@@ -26,10 +26,10 @@ export function Stats() {
     ["0", "experience required to start"],
   ];
   return (
-    <section className="border-y border-line bg-panel/50">
-      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-px bg-line md:grid-cols-4">
+    <section className="border-y border-white/10 bg-black/20">
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-px bg-white/10 md:grid-cols-4">
         {items.map(([n, label]) => (
-          <div key={n} className="bg-ink px-5 py-8 text-center">
+          <div key={n} className="bg-black/25 px-5 py-8 text-center">
             <div className="font-mono text-3xl font-bold text-phos">{n}</div>
             <div className="mx-auto mt-2 max-w-[14rem] text-sm text-dim">{label}</div>
           </div>
@@ -53,7 +53,7 @@ export function Mission() {
       </SectionHead>
       <div className="grid gap-5 md:grid-cols-3">
         {cards.map(([t, d], i) => (
-          <Reveal key={t} delay={i * 90} className="rounded-xl border border-line bg-panel p-6">
+          <Reveal key={t} delay={i * 90} className="rounded-xl glass p-6">
             <div className="font-mono text-sm text-phos">0{i + 1}</div>
             <h3 className="mt-3 text-xl font-semibold">{t}</h3>
             <p className="mt-2 text-dim">{d}</p>
@@ -68,7 +68,7 @@ export function Tracks() {
   const [core, ...sigs] = tracks;
   const c = tone[core.color];
   return (
-    <section id="tracks" className="border-t border-line bg-panel/40">
+    <section id="tracks" className="border-t border-white/10 bg-black/20">
       <div className="mx-auto max-w-6xl px-5 py-24">
         <SectionHead kicker="Structure" title="One Core. Three specialties.">
           Everyone learns the Core. Then pick a SIG (or work across all three) and build projects that go on your
@@ -94,7 +94,7 @@ export function Tracks() {
           {sigs.map((s, i) => {
             const t = tone[s.color];
             return (
-              <Reveal key={s.id} delay={i * 90} className="rounded-xl border border-line bg-panel p-6">
+              <Reveal key={s.id} delay={i * 90} className="rounded-xl glass p-6">
                 <span className={`font-mono text-xs font-bold tracking-[0.25em] ${t.text}`}>{s.tag}</span>
                 <h3 className="mt-2 text-lg font-semibold leading-snug">{s.name}</h3>
                 <p className="mt-2 text-sm text-dim">{s.blurb}</p>
@@ -129,7 +129,7 @@ export function Roadmap() {
       </SectionHead>
       <ol className="grid gap-3 md:grid-cols-2">
         {roadmap.map((w, i) => (
-          <Reveal as="li" key={w.week} delay={(i % 2) * 70} className="flex gap-4 rounded-xl border border-line bg-panel p-4 sm:p-5">
+          <Reveal as="li" key={w.week} delay={(i % 2) * 70} className="flex gap-4 rounded-xl glass p-4 sm:p-5">
             <div className="flex h-11 w-11 shrink-0 flex-col items-center justify-center rounded-lg border border-phos/30 bg-phos/10 font-mono">
               <span className="text-[9px] leading-none text-dim">WK</span>
               <span className="text-lg font-bold leading-none text-phos">{w.week}</span>
@@ -160,7 +160,7 @@ export function Labs() {
     ["Defend", "Run non-root, drop capabilities, rate-limit, lock down ports. Prove it with data."],
   ];
   return (
-    <section id="labs" className="border-t border-line bg-panel/40">
+    <section id="labs" className="border-t border-white/10 bg-black/20">
       <div className="mx-auto grid max-w-6xl gap-12 px-5 py-24 lg:grid-cols-2 lg:items-center">
         <div>
           <SectionHead kicker="Applied labs" title="Learn on services that push back.">
@@ -184,8 +184,8 @@ export function Labs() {
           </p>
         </div>
 
-        <Reveal className="overflow-hidden rounded-xl border border-line bg-panel font-mono text-[13px] shadow-xl shadow-black/40">
-          <div className="border-b border-line bg-panel2 px-4 py-2.5 text-xs text-dim">labs/lab-01-containerized-game-server</div>
+        <Reveal className="overflow-hidden rounded-xl glass font-mono text-[13px] shadow-xl shadow-black/40">
+          <div className="border-b border-white/10 bg-white/5 px-4 py-2.5 text-xs text-dim">labs/lab-01-containerized-game-server</div>
           <pre className="overflow-x-auto p-4 leading-relaxed text-text">
 {`# 1. deploy
 docker compose up -d --build
@@ -216,7 +216,7 @@ export function Fit() {
       </SectionHead>
       <div className="grid gap-5 md:grid-cols-3">
         {neighbors.map((n, i) => (
-          <Reveal key={n.name} delay={i * 90} className="rounded-xl border border-line bg-panel p-6">
+          <Reveal key={n.name} delay={i * 90} className="rounded-xl glass p-6">
             <h3 className="font-mono text-lg font-bold text-text">{n.name}</h3>
             <p className="mt-1 text-sm text-dim">{n.they}</p>
             <div className="my-4 h-px bg-line" />
@@ -231,7 +231,7 @@ export function Fit() {
 
 export function Team() {
   return (
-    <section id="team" className="border-t border-line bg-panel/40">
+    <section id="team" className="border-t border-white/10 bg-black/20">
       <div className="mx-auto max-w-6xl px-5 py-24">
         <SectionHead kicker="Leadership" title="Five officer seats. Four are open.">
           We're forming the founding Executive Board and looking for a Computer Science faculty advisor.
@@ -240,7 +240,7 @@ export function Team() {
           {officers.map((o, i) => {
             const open = o.status === "Open";
             return (
-              <Reveal key={o.role} delay={(i % 3) * 80} className="rounded-xl border border-line bg-panel p-5">
+              <Reveal key={o.role} delay={(i % 3) * 80} className="rounded-xl glass p-5">
                 <div className="flex items-start justify-between gap-3">
                   <h3 className="font-semibold">{o.role}</h3>
                   <span className={`shrink-0 rounded-full border px-2 py-0.5 font-mono text-[10px] ${open ? "border-amber/40 text-amber" : "border-phos/40 text-phos"}`}>
@@ -251,7 +251,7 @@ export function Team() {
               </Reveal>
             );
           })}
-          <Reveal delay={160} className="rounded-xl border border-dashed border-line bg-ink p-5">
+          <Reveal delay={160} className="rounded-xl border border-dashed border-white/20 bg-black/20 p-5">
             <h3 className="font-semibold">Faculty advisor</h3>
             <p className="mt-2 text-sm text-dim">A GSU Computer Science faculty member to guide the organization. Light time commitment, real student impact.</p>
           </Reveal>
@@ -265,7 +265,7 @@ export function Faq() {
   return (
     <section id="faq" className="mx-auto max-w-3xl px-5 py-24">
       <SectionHead kicker="FAQ" title="Questions, answered." />
-      <div className="divide-y divide-line rounded-xl border border-line bg-panel">
+      <div className="divide-y divide-line rounded-xl glass">
         {faq.map((f) => (
           <details key={f.q} className="group p-5">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium">

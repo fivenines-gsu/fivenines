@@ -12,7 +12,7 @@ const links = [
 export default function Nav() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-line/80 bg-ink/80 backdrop-blur">
+    <header className="fixed inset-x-0 top-0 z-50 glass-bar">
       <nav className="mx-auto flex h-14 max-w-6xl items-center justify-between px-5">
         <a href="#top" className="font-mono text-sm font-bold tracking-tight text-phos" aria-label="Five Nines home">
           99.999<span className="text-dim">%</span>
@@ -33,7 +33,7 @@ export default function Nav() {
         </ul>
 
         <button
-          className="rounded-md border border-line p-2 text-dim md:hidden"
+          className="rounded-md border border-white/15 bg-white/5 p-2 text-dim md:hidden"
           aria-label="Toggle menu"
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
@@ -45,7 +45,7 @@ export default function Nav() {
       </nav>
 
       {open && (
-        <ul className="border-t border-line bg-ink px-5 py-3 md:hidden">
+        <ul className="glass-bar px-5 py-3 md:hidden">
           {[...links, ["Join", "#join"]].map(([label, href]) => (
             <li key={href}>
               <a href={href} onClick={() => setOpen(false)} className="block py-2.5 text-sm text-dim hover:text-text">

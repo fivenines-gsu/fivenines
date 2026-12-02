@@ -37,10 +37,10 @@ export default function Join() {
   }
 
   const input =
-    "w-full rounded-lg border border-line bg-ink px-3.5 py-2.5 text-sm text-text outline-none transition placeholder:text-dim/60 focus:border-phos/60";
+    "w-full rounded-lg border border-white/15 bg-black/30 px-3.5 py-2.5 text-sm text-text outline-none transition placeholder:text-dim/60 focus:border-phos/60";
 
   return (
-    <section id="join" className="border-t border-line bg-panel/40">
+    <section id="join" className="border-t border-white/10 bg-black/20">
       <div className="mx-auto grid max-w-6xl gap-12 px-5 py-24 lg:grid-cols-5">
         <Reveal className="lg:col-span-2">
           <p className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.25em] text-phos">Join</p>
@@ -62,7 +62,7 @@ export default function Join() {
         </Reveal>
 
         <Reveal delay={100} className="lg:col-span-3">
-          <form onSubmit={submit} className="space-y-4 rounded-2xl border border-line bg-panel p-6 sm:p-8">
+          <form onSubmit={submit} className="space-y-4 rounded-2xl glass p-6 sm:p-8">
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="block text-sm">
                 <span className="mb-1.5 block text-dim">Name</span>

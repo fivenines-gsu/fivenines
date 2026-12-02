@@ -23,8 +23,8 @@ function Terminal() {
   }, [shown]);
 
   return (
-    <div className="mx-auto mt-12 w-full max-w-2xl overflow-hidden rounded-xl border border-line bg-panel text-left shadow-2xl shadow-black/50">
-      <div className="flex items-center gap-2 border-b border-line bg-panel2 px-4 py-2.5">
+    <div className="mx-auto mt-12 w-full max-w-2xl overflow-hidden rounded-xl glass text-left shadow-2xl shadow-black/50">
+      <div className="flex items-center gap-2 border-b border-white/10 bg-white/5 px-4 py-2.5">
         <span className="h-2.5 w-2.5 rounded-full bg-red/80" />
         <span className="h-2.5 w-2.5 rounded-full bg-amber/80" />
         <span className="h-2.5 w-2.5 rounded-full bg-phos/80" />
@@ -45,7 +45,7 @@ export default function Hero() {
     <section id="top" className="relative overflow-hidden pt-28 pb-20 sm:pt-36">
       <div className="hero-bg absolute inset-0 -z-10" aria-hidden />
       <div className="mx-auto max-w-6xl px-5 text-center">
-        <p className="mx-auto mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-panel/70 px-3.5 py-1.5 font-mono text-xs text-dim">
+        <p className="mx-auto mb-6 inline-flex items-center gap-2 rounded-full glass px-3.5 py-1.5 font-mono text-xs text-dim">
           <span className="h-1.5 w-1.5 rounded-full bg-phos blink" />
           Recruiting founding members · first semester {config.term}
         </p>
@@ -66,7 +66,7 @@ export default function Hero() {
           <a href="#join" className="w-full rounded-lg bg-phos px-6 py-3 text-center font-semibold text-ink transition hover:brightness-110 sm:w-auto">
             Become a founding member
           </a>
-          <a href="#tracks" className="w-full rounded-lg border border-line px-6 py-3 text-center font-medium text-text transition hover:border-phos/50 sm:w-auto">
+          <a href="#tracks" className="w-full rounded-lg border border-white/20 bg-white/5 px-6 py-3 backdrop-blur-md text-center font-medium text-text transition hover:border-phos/50 sm:w-auto">
             Explore the tracks
           </a>
         </div>

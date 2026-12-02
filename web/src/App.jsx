@@ -1,3 +1,4 @@
+import Background from "./components/Background";
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
 import Join from "./components/Join";
@@ -10,6 +11,7 @@ export default function App() {
       <a href="#mission" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:rounded focus:bg-phos focus:px-3 focus:py-2 focus:text-ink">
         Skip to content
       </a>
+      <Background />
       <Nav />
       <main>
         <Hero />
