@@ -3,14 +3,34 @@ import Nav from "./components/Nav";
 import Hero from "./components/Hero";
 import Join from "./components/Join";
 import Footer from "./components/Footer";
+import MobileJoin from "./components/MobileJoin";
+import { useEffect } from "react";
 import { Stats, Mission, Tracks, Roadmap, Labs, Fit, Team, Faq } from "./components/Sections";
 
 // Chromium supports SVG filters inside backdrop-filter; others get plain frosted glass.
-if (typeof document !== "undefined" && navigator.userAgentData?.brands?.some((b) => b.brand === "Chromium")) {
+// Skipped on touch devices, where the extra filter cost is not worth it.
+if (
+  typeof document !== "undefined" &&
+  navigator.userAgentData?.brands?.some((b) => b.brand === "Chromium") &&
+  window.matchMedia?.("(hover: hover) and (pointer: fine)").matches
+) {
   document.documentElement.classList.add("warp");
 }
 
 export default function App() {
+  // Cursor-following sheen on glass surfaces.
+  useEffect(() => {
+    const onMove = (e) => {
+      const el = e.target.closest?.(".glass");
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      el.style.setProperty("--my", `${e.clientY - r.top}px`);
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => window.removeEventListener("pointermove", onMove);
+  }, []);
+
   return (
     <>
       <svg width="0" height="0" className="absolute" aria-hidden focusable="false">
@@ -38,6 +58,7 @@ export default function App() {
         <Faq />
       </main>
       <Footer />
+      <MobileJoin />
     </>
   );
 }

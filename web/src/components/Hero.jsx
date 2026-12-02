@@ -1,44 +1,5 @@
-import { useEffect, useState } from "react";
+import Terminal from "./Terminal";
 import { config } from "../config";
-
-const lines = [
-  { t: "$ docker compose up -d --build", c: "text-text" },
-  { t: "[+] Running 4/4  gameserver  prometheus  grafana", c: "text-dim" },
-  { t: "$ loadtest --clients 500 --pps 30", c: "text-text" },
-  { t: "tick p95 = 3.1ms   dropped = 0   status = UP", c: "text-phos" },
-  { t: "$ harden && retest", c: "text-text" },
-  { t: "99.999% uptime. keep it running.", c: "text-phos" },
-];
-
-function Terminal() {
-  const [shown, setShown] = useState(0);
-  useEffect(() => {
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
-      setShown(lines.length);
-      return;
-    }
-    if (shown >= lines.length) return;
-    const id = setTimeout(() => setShown((n) => n + 1), shown === 0 ? 700 : 900);
-    return () => clearTimeout(id);
-  }, [shown]);
-
-  return (
-    <div className="mx-auto mt-12 w-full max-w-2xl overflow-hidden rounded-xl glass text-left shadow-2xl shadow-black/50">
-      <div className="flex items-center gap-2 border-b border-white/10 bg-white/5 px-4 py-2.5">
-        <span className="h-2.5 w-2.5 rounded-full bg-red/80" />
-        <span className="h-2.5 w-2.5 rounded-full bg-amber/80" />
-        <span className="h-2.5 w-2.5 rounded-full bg-phos/80" />
-        <span className="ml-3 font-mono text-xs text-dim">lab-01 ~ five-nines</span>
-      </div>
-      <div className="min-h-[11.5rem] space-y-1.5 p-4 font-mono text-[13px] leading-relaxed" aria-label="Terminal demo of Lab 01">
-        {lines.slice(0, shown).map((l, i) => (
-          <div key={i} className={l.c}>{l.t}</div>
-        ))}
-        <span className="blink inline-block h-4 w-2 translate-y-0.5 bg-phos" />
-      </div>
-    </div>
-  );
-}
 
 export default function Hero() {
   return (

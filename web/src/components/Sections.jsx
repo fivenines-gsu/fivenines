@@ -1,4 +1,6 @@
 import Reveal from "./Reveal";
+import CountUp from "./CountUp";
+import LabDashboard from "./LabDashboard";
 import { tracks, roadmap, officers, neighbors, faq } from "../data";
 
 const tone = {
@@ -30,7 +32,7 @@ export function Stats() {
       <div className="mx-auto grid max-w-6xl grid-cols-2 gap-px bg-white/10 md:grid-cols-4">
         {items.map(([n, label]) => (
           <div key={n} className="bg-black/25 px-5 py-8 text-center">
-            <div className="font-mono text-3xl font-bold text-phos">{n}</div>
+            <div className="font-mono text-3xl font-bold text-phos"><CountUp text={n} /></div>
             <div className="mx-auto mt-2 max-w-[14rem] text-sm text-dim">{label}</div>
           </div>
         ))}
@@ -184,6 +186,7 @@ export function Labs() {
           </p>
         </div>
 
+        <div className="space-y-6">
         <Reveal className="overflow-hidden rounded-xl glass font-mono text-[13px] shadow-xl shadow-black/40">
           <div className="border-b border-white/10 bg-white/5 px-4 py-2.5 text-xs text-dim">labs/lab-01-containerized-game-server</div>
           <pre className="overflow-x-auto p-4 leading-relaxed text-text">
@@ -202,6 +205,8 @@ docker compose -f docker-compose.yml \\
   -f docker-compose.hardened.yml up -d --build`}
           </pre>
         </Reveal>
+        <Reveal delay={120}><LabDashboard /></Reveal>
+        </div>
       </div>
     </section>
   );

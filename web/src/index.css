@@ -11,7 +11,7 @@
   --color-amber: #ffc857;
   --color-red: #ff5d6c;
   --color-text: #e6edf3;
-  --color-dim: #8b9aa7;
+  --color-dim: #a3b1bd;
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
@@ -71,6 +71,26 @@ html.warp .glass {
     radial-gradient(120% 55% at 12% -12%, rgba(255, 255, 255, 0.2), transparent 55%),
     radial-gradient(90% 50% at 100% 110%, rgba(255, 255, 255, 0.1), transparent 60%);
 }
+.glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.13), transparent 65%);
+}
+.glass:hover::after { opacity: 1; }
+
+@media (max-width: 767px), (pointer: coarse) {
+  .glass, .glass-bar {
+    -webkit-backdrop-filter: blur(4px) saturate(150%);
+    backdrop-filter: blur(4px) saturate(150%);
+  }
+  .glass::after { display: none; }
+}
+
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass, .glass-bar { background: rgba(16, 23, 30, 0.9); }
 }

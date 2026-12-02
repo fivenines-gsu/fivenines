@@ -13,23 +13,32 @@ const interests = [
 ];
 
 export default function Join() {
-  const [f, setF] = useState({ name: "", email: "", interest: interests[0], note: "" });
+  const [f, setF] = useState({ name: "", email: "", interest: interests[0], note: "", company: "" });
   const [status, setStatus] = useState("");
   const set = (k) => (e) => setF((s) => ({ ...s, [k]: e.target.value }));
 
-  function submit(e) {
+  async function submit(e) {
     e.preventDefault();
+    if (f.company) return; // honeypot
+    if (config.formEndpoint) {
+      setStatus("sending");
+      try {
+        const res = await fetch(config.formEndpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ name: f.name, email: f.email, interest: f.interest, note: f.note }),
+        });
+        setStatus(res.ok ? "done" : "error");
+      } catch {
+        setStatus("error");
+      }
+      return;
+    }
     if (!config.contactEmail) {
       setStatus("not-configured");
       return;
     }
-    const body = [
-      `Name: ${f.name}`,
-      `GSU email: ${f.email}`,
-      `Interested in: ${f.interest}`,
-      "",
-      f.note,
-    ].join("\n");
+    const body = [`Name: ${f.name}`, `GSU email: ${f.email}`, `Interested in: ${f.interest}`, "", f.note].join("\n");
     window.location.href = `mailto:${config.contactEmail}?subject=${encodeURIComponent(
       "Five Nines interest: " + f.interest
     )}&body=${encodeURIComponent(body)}`;
@@ -62,7 +71,15 @@ export default function Join() {
         </Reveal>
 
         <Reveal delay={100} className="lg:col-span-3">
+          {status === "done" ? (
+            <div className="rounded-2xl glass p-8 text-center sm:p-12" role="status">
+              <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-phos/40 bg-phos/10 font-mono text-xl text-phos">✓</div>
+              <h3 className="text-2xl font-bold">You're on the list.</h3>
+              <p className="mt-3 text-dim">Thanks, {f.name.split(" ")[0] || "friend"}. We'll email you at {f.email} as we get closer to launch.</p>
+            </div>
+          ) : (
           <form onSubmit={submit} className="space-y-4 rounded-2xl glass p-6 sm:p-8">
+            <input type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden value={f.company} onChange={set("company")} className="absolute -left-[9999px] h-0 w-0 opacity-0" />
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="block text-sm">
                 <span className="mb-1.5 block text-dim">Name</span>
@@ -84,16 +101,26 @@ export default function Join() {
               <textarea rows={4} className={input} value={f.note} onChange={set("note")} placeholder="Experience, goals, what you want to build..." />
             </label>
             <button type="submit" className="w-full rounded-lg bg-phos px-6 py-3 font-semibold text-ink transition hover:brightness-110">
-              Send interest
+              {status === "sending" ? "Sending…" : "Send interest"}
             </button>
             <div aria-live="polite" className="min-h-5 text-sm">
               {status === "sent" && <p className="text-phos">Your email app should open with a pre-filled message. Just hit send.</p>}
+              {status === "error" && (
+                <p className="text-red">
+                  That didn't go through. Email us directly at{" "}
+                  <a className="underline" href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a>.
+                </p>
+              )}
               {status === "not-configured" && (
                 <p className="text-amber">Contact email isn't configured yet. Set VITE_CONTACT_EMAIL in web/.env and rebuild.</p>
               )}
             </div>
-            <p className="text-xs text-dim">Opens your email app; nothing is stored on this site.</p>
+            <p className="text-xs text-dim">
+              {config.formEndpoint ? "We only use this to contact you about Five Nines." : "Opens your email app; nothing is stored on this site."}
+              {config.contactEmail && (<> Or email <a className="text-phos underline underline-offset-2" href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a>.</>)}
+            </p>
           </form>
+          )}
         </Reveal>
       </div>
     </section>

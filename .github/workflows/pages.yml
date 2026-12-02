@@ -36,6 +36,9 @@ jobs:
         env:
           VITE_BASE: /fivenines/
           VITE_GITHUB_URL: https://github.com/fivenines-gsu/fivenines
+          VITE_CONTACT_EMAIL: fivenines.gsu@gmail.com
+          VITE_FORM_ENDPOINT: ${{ vars.VITE_FORM_ENDPOINT }}
+          VITE_GOATCOUNTER: ${{ vars.VITE_GOATCOUNTER }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web/dist

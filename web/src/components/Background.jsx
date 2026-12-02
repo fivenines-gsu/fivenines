@@ -21,7 +21,7 @@ export default function Background() {
     const canvas = ref.current;
     const ctx = canvas.getContext("2d");
     const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    const SCALE = 0.5; // draw at half resolution, gradients are smooth anyway
+    const SCALE = window.innerWidth < 768 ? 0.3 : 0.5; // low-res draw; gradients are smooth anyway
 
     let w = 0, h = 0, raf = 0, last = 0, t = 0;
     const mouse = { x: -9999, y: -9999, tx: -9999, ty: -9999, speed: 0, active: false };
