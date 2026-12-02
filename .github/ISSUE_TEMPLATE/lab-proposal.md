@@ -5,7 +5,7 @@ title: "Lab proposal: "
 labels: lab
 ---
 
-**Track:** Core / SIG 1 / SIG 2 / SIG 3
+**Track:** Core / Platform Guild / Security Guild / AI Systems Guild
 
 **What will members learn?**
 

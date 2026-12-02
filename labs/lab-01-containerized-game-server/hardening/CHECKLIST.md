@@ -45,6 +45,6 @@ Do these on the baseline stack. For each item, record **what you found**, **what
 
 ## Stretch goals
 
-- Add a Trivy scan of the game server image (DevSecOps SIG preview).
+- Add a Trivy scan of the game server image (Security Guild preview).
 - Capture traffic with Wireshark or `tcpdump` on your own loopback and identify each packet type.
-- Re-implement the server in another language and compare tick performance (AI & HPC SIG preview).
+- Re-implement the server in another language and compare tick performance (AI Systems Guild preview).

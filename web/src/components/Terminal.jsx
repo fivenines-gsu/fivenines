@@ -20,7 +20,7 @@ const commands = {
       "Five Nines: a student engineering society at Georgia State.",
       "We build, run and defend production systems."
     ),
-  tracks: () => out("core     Linux, networking, containers, Git, CI/CD", "sigs     DevSecOps · AI infrastructure · Community & Labs"),
+  tracks: () => out("core     Linux, networking, containers, Git, CI/CD", "guilds   Platform · Security · AI Systems"),
   labs: () => out("lab-01   containerized game server", "         deploy, load test, observe, harden."),
   uptime: () => out(`site uptime ${formatUptime()}   status = UP`),
   ls: () => out("labs/  docs/  web/  README.md"),

@@ -15,7 +15,7 @@ Thanks for helping. Every contribution counts, from a typo fix to a whole new la
 3. **Make your change** in small, focused commits.
 4. **Test it** (see below).
 5. **Open a pull request** using the template and link the issue.
-6. **Respond to review.** At least one Officer or SIG lead approves before merge.
+6. **Respond to review.** At least one Officer or Guild lead approves before merge.
 7. We **squash-merge** into `main`.
 
 ## What to test

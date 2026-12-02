@@ -4,10 +4,10 @@ import { config } from "../config";
 
 const interests = [
   "Founding co-founder / member",
-  "Founding officer: VP of DevSecOps",
-  "Founding officer: VP of AI Infrastructure",
+  "Founding officer: Head of Security",
+  "Founding officer: Head of AI Systems",
   "Founding officer: Treasurer",
-  "Founding officer: Director of Community & Labs",
+  "Founding officer: Head of Community & Labs",
   "Faculty advisor (GSU CS)",
   "Just keep me posted",
 ];

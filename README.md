@@ -14,7 +14,7 @@ Five Nines teaches students to **build, run and defend production systems**: Lin
 
 We learn by operating real services, not just reading about them.
 
-## How we're organized: Core + 3 SIGs
+## How we're organized: Core + 3 Guilds
 
 ```
                         ┌──────────────────────────────┐
@@ -24,13 +24,13 @@ We learn by operating real services, not just reading about them.
                         └───────┬──────────┬───────────┘
               ┌─────────────────┘          │          └─────────────────┐
    ┌──────────▼───────────┐   ┌────────────▼─────────────┐   ┌──────────▼───────────┐
-   │ SIG 1                │   │ SIG 2                    │   │ SIG 3                │
-   │ Platform & Cloud     │   │ DevSecOps & Infra Defense│   │ AI & HPC Systems     │
+   │ Platform Guild       │   │ Security Guild           │   │ AI Systems Guild     │
+   │ Platform & Cloud     │   │ Security & Infra Defense │   │ AI & HPC Systems     │
    │ Orchestration, IaC,  │   │ Hardening, zero trust,   │   │ Model serving, GPU/  │
    │ HA clusters, SRE     │   │ vuln scanning, Red/Blue  │   │ CPU inference, low-  │
    │                      │   │                          │   │ latency compute      │
    └──────────────────────┘   └──────────────────────────┘   └──────────────────────┘
-        led by President         led by VP DevSecOps        led by VP AI Infrastructure
+        led by President         led by Head of Security        led by Head of AI Systems
 ```
 
 **Applied labs** tie everything together. We use multiplayer game-server workloads (deployment, load testing, telemetry, defense) as practical benchmarks. It is production engineering, not a gaming club.
@@ -41,7 +41,9 @@ We learn by operating real services, not just reading about them.
 
 | Path | What's inside |
 |---|---|
-| [`docs/governance/CONSTITUTION.md`](docs/governance/CONSTITUTION.md) | Draft RSO constitution and bylaws (Core + 3 SIGs, officers, elections, anti-hazing) |
+| [`docs/governance/CONSTITUTION.md`](docs/governance/CONSTITUTION.md) | Draft RSO constitution and bylaws (Core + 3 Guilds, officers, elections, anti-hazing) |
+| [`docs/security-guild/FIRST_SEMESTER_PLAN.md`](docs/security-guild/FIRST_SEMESTER_PLAN.md) | Security Guild first-semester plan and lab safety rules (draft) |
+| [`docs/outreach/ADVISOR_OUTREACH.md`](docs/outreach/ADVISOR_OUTREACH.md) | Faculty advisor outreach email and one-pager (draft) |
 | [`docs/governance/PITCH_DECK.md`](docs/governance/PITCH_DECK.md) | One-page pitch for co-founders and a faculty advisor |
 | [`web/`](web/) | Public landing page (Vite + React + Tailwind) |
 | [`labs/`](labs/) | Hands-on labs; start with [`lab-01-containerized-game-server`](labs/lab-01-containerized-game-server/) |
@@ -82,7 +84,7 @@ Everyone is welcome to contribute, from fixing a typo to proposing a new lab.
 2. **Make your change.** Keep labs self-contained and runnable with one command.
 3. **Check it:** labs run from a clean checkout; the site builds with `npm run build`; no secrets committed.
 4. **Open a pull request** using the template. Explain what you learned or changed.
-5. **Review:** at least one Officer or SIG lead reviews. Be kind and specific.
+5. **Review:** at least one Officer or Guild lead reviews. Be kind and specific.
 6. **Merge:** squash-merge into `main`.
 
 Full details: [`CONTRIBUTING.md`](CONTRIBUTING.md). Behavior expectations: [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
@@ -98,11 +100,11 @@ Full details: [`CONTRIBUTING.md`](CONTRIBUTING.md). Behavior expectations: [`COD
 | Phase | What happens |
 |---|---|
 | Weeks 1-6 | **Core**: Linux, containers, networking, Kubernetes, observability (Lab 01 in Week 1) |
-| Weeks 7-12 | **SIG sprints**: IaC and reliability (SIG 1), hardening and scanning (SIG 2), model serving (SIG 3), with Security+/CKA concept alignment |
+| Weeks 7-12 | **Guild sprints**: IaC and reliability (Platform Guild), hardening and scanning (Security Guild), model serving (AI Systems Guild), with Security+/CKA concept alignment |
 | Week 13 | **Red vs. Blue night**: attack and defend lab services in a contained range |
 | Week 14 | **Showcase and elections**: demos, retrospective, officer elections |
 
-Weekly rhythm: one Core workshop, one SIG session, and open lab hours. The week-by-week plan is on the website's roadmap and in `web/src/data.js`.
+Weekly rhythm: one Core workshop, one Guild session, and open lab hours. The week-by-week plan is on the website's roadmap and in `web/src/data.js`.
 
 ## Roadmap to launch
 
@@ -119,11 +121,11 @@ Weekly rhythm: one Core workshop, one SIG session, and open lab hours. The week-
 
 | Role | Status |
 |---|---|
-| President (Core cloud/Kubernetes lead; leads SIG 1) | Founder |
-| VP of DevSecOps (PIN secondary contact; leads SIG 2) | Open |
-| VP of AI Infrastructure (leads SIG 3) | Open |
+| President (Core cloud/Kubernetes lead; leads the Platform Guild) | Open |
+| Head of Security (PIN secondary contact; leads the Security Guild) | Founder |
+| Head of AI Systems (leads the AI Systems Guild) | Open |
 | Treasurer (PIN financial contact) | Open |
-| Director of Community & Labs | Open |
+| Head of Community & Labs | Open |
 
 ## License
 

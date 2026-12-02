@@ -49,39 +49,39 @@
 
 **3.6 Removal.** A member may be removed only for violating this Constitution, the Code of Conduct, University policy, or the law, by a two-thirds vote of the Executive Board after written notice and an opportunity to respond. The member may appeal to the Faculty Advisor.
 
-## Article IV: Organizational Structure (Core + 3 SIGs)
+## Article IV: Organizational Structure (Core + 3 Guilds)
 
-**4.1 The Core.** The Core is the baseline track for every member: Linux, Docker, Kubernetes, networking, and cloud deployment. All members are encouraged to complete Core workshops before joining a SIG.
+**4.1 The Core.** The Core is the baseline track for every member: Linux, Docker, Kubernetes, networking, and cloud deployment. All members are encouraged to complete Core workshops before joining a Guild.
 
-**4.2 Special Interest Groups (SIGs).** The Organization has three SIGs, each open to all members:
-- (a) **SIG 1: Platform & Cloud Engineering.** Container orchestration, Infrastructure as Code (such as Terraform), high-availability clusters, and site reliability engineering (SRE).
-- (b) **SIG 2: DevSecOps & Infrastructure Defense.** Cluster hardening, zero-trust networking, automated vulnerability scanning, and Red vs. Blue server defense.
-- (c) **SIG 3: AI & High-Performance Systems (MLOps).** Model serving, GPU/CPU inference pipelines, and low-latency compute workloads.
+**4.2 Guilds.** The Organization has three Guilds, each open to all members:
+- (a) **Platform Guild: Platform & Cloud Engineering.** Container orchestration, Infrastructure as Code (such as Terraform), high-availability clusters, and site reliability engineering (SRE).
+- (b) **Security Guild: Security & Infrastructure Defense.** Cluster hardening, zero-trust networking, automated vulnerability scanning, and Red vs. Blue server defense.
+- (c) **AI Systems Guild: AI & High-Performance Systems (MLOps).** Model serving, GPU/CPU inference pipelines, and low-latency compute workloads.
 
-**4.3 SIG leadership.** Each SIG is led by an Officer: the President leads SIG 1, the VP of DevSecOps leads SIG 2, and the VP of AI Infrastructure leads SIG 3. The Executive Board may appoint a non-officer **SIG Lead** to assist with any SIG, subject to the eligibility rules in Article V.
+**4.3 Guild leadership.** Each Guild is led by an Officer: the President leads the Platform Guild, the Head of Security leads the Security Guild, and the Head of AI Systems leads the AI Systems Guild. The Executive Board may appoint a non-officer **Guild Lead** to assist with any Guild, subject to the eligibility rules in Article V.
 
-**4.4 Applied Labs.** The Organization maintains shared applied labs, including labs built around multiplayer game-server workloads (deployment, load testing, telemetry and defense), as practical benchmarks for the Core and SIGs.
+**4.4 Applied Labs.** The Organization maintains shared applied labs, including labs built around multiplayer game-server workloads (deployment, load testing, telemetry and defense), as practical benchmarks for the Core and Guilds.
 
-**4.5 Creating or dissolving SIGs.** A SIG may be created, merged or dissolved by a two-thirds vote of the Executive Board, ratified by a majority of Active Members.
+**4.5 Creating or dissolving Guilds.** A Guild may be created, merged or dissolved by a two-thirds vote of the Executive Board, ratified by a majority of Active Members.
 
 ## Article V: Officers and the Executive Board
 
 **5.1 Executive Board.** The Executive Board consists of five (5) Officers:
 1. President
-2. Vice President of DevSecOps
-3. Vice President of AI Infrastructure
+2. Head of Security
+3. Head of AI Systems
 4. Treasurer
-5. Director of Community & Labs
+5. Head of Community & Labs
 
 **5.2 Eligibility.** Officers must be currently enrolled GSU students, maintain good standing with the University, and meet any additional requirements GSU sets for RSO officers `[TBD: for example, a minimum GPA or credit hours, if the University requires them]`. An individual may hold only one office at a time.
 
 **5.3 Duties.**
 
-- **(a) President.** Serves as chief executive and official representative; chairs Executive Board and general meetings; leads the Core curriculum and SIG 1; ensures the Organization follows University policy; and maintains the relationship with the Faculty Advisor.
-- **(b) Vice President of DevSecOps.** Leads SIG 2; sets security and safe-practice standards for all labs and events; serves as the **PIN Secondary Contact** `[TBD: confirm role name in PIN]`; and acts in the President's place if the President is absent or unable to serve.
-- **(c) Vice President of AI Infrastructure.** Leads SIG 3; coordinates compute, tooling and cloud-credit relationships for AI workloads; and manages the Organization's public technical documentation.
+- **(a) President.** Serves as chief executive and official representative; chairs Executive Board and general meetings; leads the Core curriculum and the Platform Guild; ensures the Organization follows University policy; and maintains the relationship with the Faculty Advisor.
+- **(b) Head of Security.** Leads the Security Guild; sets security and safe-practice standards for all labs and events; serves as the **PIN Secondary Contact** `[TBD: confirm role name in PIN]`; and acts in the President's place if the President is absent or unable to serve.
+- **(c) Head of AI Systems.** Leads the AI Systems Guild; coordinates compute, tooling and cloud-credit relationships for AI workloads; and manages the Organization's public technical documentation.
 - **(d) Treasurer.** Serves as the **PIN Financial Contact** `[TBD: confirm role name in PIN]`; maintains accurate financial records; prepares the budget and proposes funding requests; completes required University financial training; and presents a financial report each semester.
-- **(e) Director of Community & Labs.** Plans and runs workshops, socials and recruitment; maintains the lab repository and event calendar; manages the member roster and communications; and coordinates with other student organizations.
+- **(e) Head of Community & Labs.** Plans and runs workshops, socials and recruitment; maintains the lab repository and event calendar; manages the member roster and communications; and coordinates with other student organizations.
 
 **5.4 Term.** Officers serve one academic year, from the close of spring elections until the close of the following spring elections `[TBD: adjust to your calendar]`. There is no term limit.
 
@@ -95,7 +95,7 @@
 
 **6.1 Regular elections.** Elections for all five offices are held each spring semester `[TBD: at least X weeks before the end of classes]`. The inaugural officers named in the registration paperwork serve until the first regular election, which will be held no later than the end of the Organization's first full academic year.
 
-**6.2 Notice.** The Director of Community & Labs announces the election date, open offices, nomination window and eligibility rules to all members at least **ten (10) days** before voting.
+**6.2 Notice.** The Head of Community & Labs announces the election date, open offices, nomination window and eligibility rules to all members at least **ten (10) days** before voting.
 
 **6.3 Nominations.** Any Active Member may nominate another Active Member or self-nominate. Each candidate must confirm they meet the eligibility rules in Section 5.2.
 
@@ -117,7 +117,7 @@
 
 ## Article VIII: Meetings
 
-**8.1 General meetings.** The Organization holds general meetings and workshops regularly during the academic year `[TBD: for example, weekly Core workshops, with SIG sessions biweekly]`. All meetings are open to all members.
+**8.1 General meetings.** The Organization holds general meetings and workshops regularly during the academic year `[TBD: for example, weekly Core workshops, with Guild sessions biweekly]`. All meetings are open to all members.
 
 **8.2 Executive Board meetings.** The Board meets at least twice per month during the semester. A quorum is three (3) of five (5) Officers.
 
@@ -174,8 +174,8 @@ This Constitution was adopted by the founding members on `[TBD: date]`.
 | Role | Name | GSU email | Signature / date |
 |---|---|---|---|
 | President | `[TBD]` | | |
-| VP of DevSecOps (PIN Secondary Contact) | `[TBD]` | | |
-| VP of AI Infrastructure | `[TBD]` | | |
+| Head of Security (PIN Secondary Contact) | `[TBD]` | | |
+| Head of AI Systems | `[TBD]` | | |
 | Treasurer (PIN Financial Contact) | `[TBD]` | | |
-| Director of Community & Labs | `[TBD]` | | |
+| Head of Community & Labs | `[TBD]` | | |
 | Faculty Advisor | `[TBD]` | | |
