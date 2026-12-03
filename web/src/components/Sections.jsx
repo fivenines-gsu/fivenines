@@ -62,6 +62,24 @@ export function Mission() {
           </Reveal>
         ))}
       </div>
+
+      <Reveal className="mt-16">
+        <h3 className="text-xl font-semibold">Where we fit</h3>
+        <p className="mt-2 max-w-2xl text-dim">
+          We complement the groups students already love by owning the layer beneath them: production infrastructure,
+          cloud and systems security.
+        </p>
+        <ul className="mt-5 divide-y divide-line rounded-xl glass">
+          {neighbors.map((n) => (
+            <li key={n.name} className="grid gap-1 p-4 text-sm md:grid-cols-[9rem_1fr_1fr] md:gap-4">
+              <span className="font-mono font-bold">{n.name}</span>
+              <span className="text-dim">{n.they}</span>
+              <span><span className="font-mono text-phos">+ </span>{n.we}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-3 font-mono text-xs text-dim">Mentioned organizations are independent; this is not an endorsement or partnership.</p>
+      </Reveal>
     </section>
   );
 }
@@ -114,6 +132,12 @@ export function Tracks() {
   );
 }
 
+const phases = [
+  { name: "Core", from: 1, to: 6, summary: "Linux, containers, networking, Kubernetes and observability." },
+  { name: "Specialize", from: 7, to: 12, summary: "Cloud and IaC, security hardening, reliability and model serving." },
+  { name: "Finale", from: 13, to: 14, summary: "Red vs. Blue night, showcase and elections." },
+];
+
 export function Roadmap() {
   const tagStyle = (t) =>
     t === "CKA" || t === "CKAD"
@@ -129,25 +153,39 @@ export function Roadmap() {
         Weekly workshops align to concepts from the CKAD, CKA and Security+ exams. Study support, not a guarantee;
         always check the official exam objectives.
       </SectionHead>
-      <ol className="grid gap-3 md:grid-cols-2">
-        {roadmap.map((w, i) => (
-          <Reveal as="li" key={w.week} delay={(i % 2) * 70} className="flex gap-4 rounded-xl glass p-4 sm:p-5">
-            <div className="flex h-11 w-11 shrink-0 flex-col items-center justify-center rounded-lg border border-phos/30 bg-phos/10 font-mono">
-              <span className="text-[9px] leading-none text-dim">WK</span>
-              <span className="text-lg font-bold leading-none text-phos">{w.week}</span>
-            </div>
-            <div className="min-w-0">
-              <h3 className="font-semibold">{w.title}</h3>
-              <p className="mt-0.5 text-sm text-dim">{w.desc}</p>
-              <div className="mt-2.5 flex flex-wrap gap-1.5">
-                {w.tags.map((t) => (
-                  <span key={t} className={`rounded border px-1.5 py-0.5 font-mono text-[10px] ${tagStyle(t)}`}>{t}</span>
-                ))}
-              </div>
-            </div>
-          </Reveal>
+      <div className="space-y-3">
+        {phases.map((p, i) => (
+          <details key={p.name} open={i === 0} className="group rounded-xl glass">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-4 sm:p-5">
+              <span>
+                <span className="block font-mono text-xs text-phos">Weeks {p.from}–{p.to}</span>
+                <span className="block text-lg font-semibold">{p.name}</span>
+                <span className="block text-sm text-dim">{p.summary}</span>
+              </span>
+              <span className="font-mono text-xl text-phos transition group-open:rotate-45">+</span>
+            </summary>
+            <ol className="grid gap-x-8 gap-y-5 border-t border-white/10 p-4 sm:p-5 md:grid-cols-2">
+              {roadmap.filter((w) => w.week >= p.from && w.week <= p.to).map((w) => (
+                <li key={w.week} className="flex gap-4">
+                  <div className="flex h-11 w-11 shrink-0 flex-col items-center justify-center rounded-lg border border-phos/30 bg-phos/10 font-mono">
+                    <span className="text-[9px] leading-none text-dim">WK</span>
+                    <span className="text-lg font-bold leading-none text-phos">{w.week}</span>
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="font-semibold">{w.title}</h3>
+                    <p className="mt-0.5 text-sm text-dim">{w.desc}</p>
+                    <div className="mt-2.5 flex flex-wrap gap-1.5">
+                      {w.tags.map((t) => (
+                        <span key={t} className={`rounded border px-1.5 py-0.5 font-mono text-[10px] ${tagStyle(t)}`}>{t}</span>
+                      ))}
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </details>
         ))}
-      </ol>
+      </div>
       <p className="mt-6 font-mono text-xs text-dim">
         CKA, CKAD and Security+ are credentials owned by their respective organizations. Five Nines is not affiliated with or endorsed by them.
       </p>
@@ -208,28 +246,6 @@ docker compose -f docker-compose.yml \\
         <Reveal delay={120}><LabDashboard /></Reveal>
         </div>
       </div>
-    </section>
-  );
-}
-
-export function Fit() {
-  return (
-    <section className="mx-auto max-w-6xl px-5 py-24">
-      <SectionHead kicker="Where we fit" title="Built to complement GSU's tech community.">
-        We don't compete with the groups students already love. We own the layer beneath them: production
-        infrastructure, cloud and systems security.
-      </SectionHead>
-      <div className="grid gap-5 md:grid-cols-3">
-        {neighbors.map((n, i) => (
-          <Reveal key={n.name} delay={i * 90} className="rounded-xl glass p-6">
-            <h3 className="font-mono text-lg font-bold text-text">{n.name}</h3>
-            <p className="mt-1 text-sm text-dim">{n.they}</p>
-            <div className="my-4 h-px bg-line" />
-            <p className="text-sm"><span className="font-mono text-phos">+ Five Nines: </span>{n.we}</p>
-          </Reveal>
-        ))}
-      </div>
-      <p className="mt-6 font-mono text-xs text-dim">Mentioned organizations are independent; this is not an endorsement or partnership.</p>
     </section>
   );
 }
