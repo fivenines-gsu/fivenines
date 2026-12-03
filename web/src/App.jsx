@@ -3,9 +3,8 @@ import Nav from "./components/Nav";
 import Hero from "./components/Hero";
 import Join from "./components/Join";
 import Footer from "./components/Footer";
-import MobileJoin from "./components/MobileJoin";
 import { useEffect } from "react";
-import { Stats, Mission, Tracks, Roadmap, Labs, Fit, Team, Faq } from "./components/Sections";
+import { Stats, Mission, Tracks, Roadmap, Labs, Team, Faq } from "./components/Sections";
 
 // Chromium supports SVG filters inside backdrop-filter; others get plain frosted glass.
 // Skipped on touch devices, where the extra filter cost is not worth it.
@@ -52,13 +51,11 @@ export default function App() {
         <Tracks />
         <Roadmap />
         <Labs />
-        <Fit />
         <Team />
-        <Join />
         <Faq />
+        <Join />
       </main>
       <Footer />
-      <MobileJoin />
     </>
   );
 }
