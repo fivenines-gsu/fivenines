@@ -1,21 +1,22 @@
-// Winding-road view of one roadmap phase: horizontal on wide screens, vertical below that.
+// One roadmap phase: a winding signal line on wide screens, a straight one below that.
 
-// Smooth path through the points; `axis` is the direction of travel.
-function curve(pts, axis) {
+// Smooth left-to-right path through the points.
+function curve(pts) {
   return pts.slice(1).reduce((d, [x, y], i) => {
     const [px, py] = pts[i];
-    const c = axis === "x" ? [(px + x) / 2, py, (px + x) / 2, y] : [px, (py + y) / 2, x, (py + y) / 2];
-    return `${d} C ${c.join(" ")} ${x} ${y}`;
+    const mid = (px + x) / 2;
+    return `${d} C ${mid} ${py} ${mid} ${y} ${x} ${y}`;
   }, `M ${pts[0].join(" ")}`);
 }
 
-function Asphalt({ d, width, w, h }) {
-  const line = { d, fill: "none", vectorEffect: "non-scaling-stroke" };
+// Glowing trace with a soft halo, like a signal on a network path.
+function Signal({ d, w, h }) {
+  const line = { d, fill: "none", vectorEffect: "non-scaling-stroke", strokeLinecap: "round" };
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden>
-      <path {...line} stroke="rgba(255,255,255,0.22)" strokeWidth={width + 3} />
-      <path {...line} stroke="#1b242d" strokeWidth={width} />
-      <path {...line} stroke="rgba(255,255,255,0.65)" strokeWidth="2" strokeDasharray="10 10" />
+    <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" className="absolute inset-0 h-full w-full text-phos" aria-hidden>
+      <path {...line} stroke="currentColor" strokeOpacity="0.07" strokeWidth="16" />
+      <path {...line} stroke="currentColor" strokeOpacity="0.18" strokeWidth="7" />
+      <path {...line} stroke="currentColor" strokeOpacity="0.85" strokeWidth="2" />
     </svg>
   );
 }
@@ -38,21 +39,13 @@ const icons = {
   14: "M8 4h8v5a4 4 0 01-8 0zM8 6H4a4 4 0 004 5M16 6h4a4 4 0 01-4 5M12 13v4M8 21h8M9 17h6v4H9z", // trophy
 };
 
-function Symbol({ week, lane }) {
-  return (
-    <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full border bg-white/5 ${lane.ring}`} aria-hidden>
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d={icons[week]} />
-      </svg>
-    </span>
-  );
-}
-
+// Circle on the line, holding the week's symbol.
 function Pin({ week, lane }) {
   return (
-    <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-[3px] bg-ink font-mono text-lg font-bold shadow-lg shadow-black/50 ${lane.ring}`}>
-      <span className="sr-only">Week </span>
-      {week}
+    <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 bg-ink shadow-lg shadow-black/50 ${lane.ring}`} aria-hidden>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <path d={icons[week]} />
+      </svg>
     </span>
   );
 }
@@ -60,6 +53,7 @@ function Pin({ week, lane }) {
 function Info({ w, lane, certs }) {
   return (
     <>
+      <p className={`font-mono text-[11px] ${lane.ring.split(" ")[1]}`}>Week {w.week}</p>
       <h3 className="text-sm font-semibold leading-snug">{w.title}</h3>
       <p className="mt-1 text-xs leading-relaxed text-dim">
         <span className="sr-only">{lane.label}: </span>
@@ -77,10 +71,10 @@ const low = 270;
 function Wide({ items }) {
   const n = items.length;
   const pts = items.map((_, i) => [((i + 0.5) / n) * 1000, i % 2 ? low : high]);
-  const d = curve([[0, low], ...pts, [1000, n % 2 ? low : high]], "x");
+  const d = curve([[0, low], ...pts, [1000, n % 2 ? low : high]]);
   return (
     <div className="relative hidden lg:block" style={{ height: H }}>
-      <Asphalt d={d} width={34} w={1000} h={H} />
+      <Signal d={d} w={1000} h={H} />
       <ol>
         {items.map(({ w, lane, certs }, i) => {
           const above = i % 2 === 0;
@@ -96,12 +90,6 @@ function Wide({ items }) {
               <div className={`max-w-[14rem] ${above ? "mb-2" : "mt-2"}`}>
                 <Info w={w} lane={lane} certs={certs} />
               </div>
-              <span
-                className="absolute left-1/2 -translate-x-1/2"
-                style={above ? { top: "calc(100% + 3rem)" } : { bottom: "calc(100% + 3rem)" }}
-              >
-                <Symbol week={w.week} lane={lane} />
-              </span>
             </li>
           );
         })}
@@ -110,31 +98,21 @@ function Wide({ items }) {
   );
 }
 
-const ROW = 128;
-
 function Tall({ items }) {
-  const h = items.length * ROW;
-  const pts = items.map((_, i) => [i % 2 ? 52 : 28, i * ROW + ROW / 2]);
-  const d = curve([[40, 0], ...pts, [40, h]], "y");
   return (
-    <div className="relative lg:hidden">
-      <div className="absolute inset-y-0 left-0 w-20">
-        <Asphalt d={d} width={22} w={80} h={h} />
-      </div>
-      <ol>
-        {items.map(({ w, lane, certs }, i) => (
-          <li key={w.week} className="relative flex items-center" style={{ height: ROW }}>
-            <span className="absolute -translate-x-1/2" style={{ left: pts[i][0] }}>
-              <Pin week={w.week} lane={lane} />
-            </span>
-            <div className="ml-24 min-w-0 flex-1 pr-3">
-              <Info w={w} lane={lane} certs={certs} />
-            </div>
-            <Symbol week={w.week} lane={lane} />
-          </li>
-        ))}
-      </ol>
-    </div>
+    <ol className="lg:hidden">
+      {items.map(({ w, lane, certs }, i) => (
+        <li key={w.week} className="relative flex gap-4 pb-6 last:pb-0">
+          {i < items.length - 1 && (
+            <span className="absolute bottom-0 left-6 top-12 w-0.5 -translate-x-1/2 bg-phos/60 shadow-[0_0_8px_var(--color-phos)]" aria-hidden />
+          )}
+          <Pin week={w.week} lane={lane} />
+          <div className="min-w-0">
+            <Info w={w} lane={lane} certs={certs} />
+          </div>
+        </li>
+      ))}
+    </ol>
   );
 }
 
