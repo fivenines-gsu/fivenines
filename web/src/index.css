@@ -21,6 +21,13 @@ html {
   scroll-padding-top: 5rem;
 }
 
+/* thin, dark scrollbars (page, terminal, code blocks) */
+html { color-scheme: dark; }
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
 body {
   background: var(--color-ink);
   color: var(--color-text);
