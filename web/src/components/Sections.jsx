@@ -28,13 +28,13 @@ export function Stats() {
     ["0", "experience required to start"],
   ];
   return (
-    <section className="border-y border-white/10 bg-black/20">
-      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-px bg-white/10 md:grid-cols-4">
-        {items.map(([n, label]) => (
-          <div key={n} className="bg-black/25 px-5 py-8 text-center">
+    <section aria-label="At a glance" className="mx-auto max-w-6xl px-5 py-8">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
+        {items.map(([n, label], i) => (
+          <Reveal key={n} delay={i * 90} className="rounded-xl glass px-4 py-7 text-center">
             <div className="font-mono text-3xl font-bold text-phos"><CountUp text={n} /></div>
             <div className="mx-auto mt-2 max-w-[14rem] text-sm text-dim">{label}</div>
-          </div>
+          </Reveal>
         ))}
       </div>
     </section>
