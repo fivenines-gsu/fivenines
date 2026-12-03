@@ -6,20 +6,20 @@ const interests = [
   "Founding co-founder / member",
   "Founding officer: Head of Security",
   "Founding officer: Head of AI Systems",
-  "Founding officer: Treasurer",
   "Founding officer: Head of Community & Labs",
   "Faculty advisor (GSU CS)",
   "Just keep me posted",
 ];
 
 export default function Join() {
-  const [f, setF] = useState({ name: "", email: "", interest: interests[0], note: "", company: "" });
+  const [f, setF] = useState({ name: "", email: "", interest: interests[0], note: "", _gotcha: "" });
+  const [copied, setCopied] = useState(false);
   const [status, setStatus] = useState("");
   const set = (k) => (e) => setF((s) => ({ ...s, [k]: e.target.value }));
 
   async function submit(e) {
     e.preventDefault();
-    if (f.company) return; // honeypot
+    if (f._gotcha) return; // honeypot
     if (config.formEndpoint) {
       setStatus("sending");
       try {
@@ -44,6 +44,17 @@ export default function Join() {
     )}&body=${encodeURIComponent(body)}`;
     setStatus("sent");
   }
+
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(config.contactEmail);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  }
+
+  const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(config.contactEmail)}&su=${encodeURIComponent("Five Nines interest")}`;
 
   const input =
     "w-full rounded-lg border border-white/15 bg-black/30 px-3.5 py-2.5 text-sm text-text outline-none transition placeholder:text-dim/60 focus:border-phos/60";
@@ -79,15 +90,15 @@ export default function Join() {
             </div>
           ) : (
           <form onSubmit={submit} className="space-y-4 rounded-2xl glass p-6 sm:p-8">
-            <input type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden value={f.company} onChange={set("company")} className="absolute -left-[9999px] h-0 w-0 opacity-0" />
+            <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden value={f._gotcha} onChange={set("_gotcha")} className="absolute -left-[9999px] h-0 w-0 opacity-0" />
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="block text-sm">
                 <span className="mb-1.5 block text-dim">Name</span>
-                <input required className={input} value={f.name} onChange={set("name")} placeholder="Panther Pat" autoComplete="name" />
+                <input required maxLength={100} className={input} value={f.name} onChange={set("name")} placeholder="Panther Pat" autoComplete="name" />
               </label>
               <label className="block text-sm">
                 <span className="mb-1.5 block text-dim">GSU email</span>
-                <input required type="email" className={input} value={f.email} onChange={set("email")} placeholder="you@student.gsu.edu" autoComplete="email" />
+                <input required type="email" maxLength={254} className={input} value={f.email} onChange={set("email")} placeholder="you@student.gsu.edu" autoComplete="email" />
               </label>
             </div>
             <label className="block text-sm">
@@ -98,7 +109,7 @@ export default function Join() {
             </label>
             <label className="block text-sm">
               <span className="mb-1.5 block text-dim">Anything we should know? (optional)</span>
-              <textarea rows={4} className={input} value={f.note} onChange={set("note")} placeholder="Experience, goals, what you want to build..." />
+              <textarea rows={4} maxLength={2000} className={input} value={f.note} onChange={set("note")} placeholder="Experience, goals, what you want to build..." />
             </label>
             <button type="submit" className="w-full rounded-lg bg-phos px-6 py-3 font-semibold text-ink transition hover:brightness-110">
               {status === "sending" ? "Sending…" : "Send interest"}
@@ -117,7 +128,14 @@ export default function Join() {
             </div>
             <p className="text-xs text-dim">
               {config.formEndpoint ? "We only use this to contact you about Five Nines." : "Opens your email app; nothing is stored on this site."}
-              {config.contactEmail && (<> Or email <a className="text-phos underline underline-offset-2" href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a>.</>)}
+              {config.contactEmail && (
+                <>
+                  {" "}Or email <span className="select-all text-text">{config.contactEmail}</span>{" "}
+                  <button type="button" onClick={copyEmail} className="text-phos underline underline-offset-2">{copied ? "Copied" : "Copy"}</button>
+                  {" · "}
+                  <a className="text-phos underline underline-offset-2" href={gmailUrl} target="_blank" rel="noreferrer">Write in Gmail</a>
+                </>
+              )}
             </p>
           </form>
           )}

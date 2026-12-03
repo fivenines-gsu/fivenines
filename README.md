@@ -124,7 +124,7 @@ Weekly rhythm: one Core workshop, one Guild session, and open lab hours. The wee
 | President (Core cloud/Kubernetes lead; leads the Platform Guild) | Open |
 | Head of Security (PIN secondary contact; leads the Security Guild) | Founder |
 | Head of AI Systems (leads the AI Systems Guild) | Open |
-| Treasurer (PIN financial contact) | Open |
+| Treasurer (PIN financial contact) | Filled |
 | Head of Community & Labs | Open |
 
 ## License

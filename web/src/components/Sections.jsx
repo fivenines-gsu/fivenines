@@ -238,7 +238,7 @@ export function Team() {
   return (
     <section id="team" className="border-t border-white/10 bg-black/20">
       <div className="mx-auto max-w-6xl px-5 py-24">
-        <SectionHead kicker="Leadership" title="Five officer seats. Four are open.">
+        <SectionHead kicker="Leadership" title="Five officer seats. Three are open.">
           We're forming the founding Executive Board and looking for a Computer Science faculty advisor.
         </SectionHead>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
