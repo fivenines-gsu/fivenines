@@ -4,6 +4,8 @@
 
 A live multiplayer-style service gives us something real to deploy, load-test, watch and defend. You won't write a game. You'll operate one. The server here is a small mock UDP game server that behaves like the real thing from an ops point of view: players join, send movement packets, and receive state broadcasts on a fixed tick.
 
+**New to Docker or the terminal?** Start with the [beginner setup guide](SETUP.md).
+
 ## What you'll do
 
 1. **Deploy** the stack with Docker Compose.
