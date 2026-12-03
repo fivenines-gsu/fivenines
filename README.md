@@ -52,8 +52,8 @@ We learn by operating real services, not just reading about them.
 ## Quick start
 
 ```bash
-git clone https://github.com/fivenines-gsu/five-nines.git
-cd five-nines
+git clone https://github.com/fivenines-gsu/fivenines.git
+cd fivenines
 ```
 
 **Run the Week 1 lab** (Docker with Compose v2 required):
@@ -112,8 +112,8 @@ Weekly rhythm: one Core workshop, one Guild session, and open lab hours. The wee
 - [ ] Recruit a CS faculty advisor
 - [ ] Finalize the constitution and file in PIN
 - [x] Create the GitHub organization ([github.com/fivenines-gsu](https://github.com/fivenines-gsu))
-- [ ] Publish this repo
-- [ ] Deploy the landing page
+- [x] Publish this repo
+- [x] Deploy the landing page ([fivenines-gsu.github.io/fivenines](https://fivenines-gsu.github.io/fivenines/))
 - [ ] Run a pilot of Lab 01 with founding members
 - [ ] Launch Fall 2027
 
