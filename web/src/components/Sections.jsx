@@ -1,5 +1,7 @@
+import { useState } from "react";
 import Reveal from "./Reveal";
 import CountUp from "./CountUp";
+import Road from "./Road";
 import LabDashboard from "./LabDashboard";
 import { tracks, roadmap, officers, neighbors, faq } from "../data";
 
@@ -138,53 +140,69 @@ const phases = [
   { name: "Finale", from: 13, to: 14, summary: "Red vs. Blue night, showcase and elections." },
 ];
 
+// Each week gets the colour of the group that leads it.
+const lanes = {
+  core: { label: "Core", dot: "bg-phos", ring: "border-phos/50 text-phos" },
+  "Platform Guild": { label: "Platform", dot: "bg-cyan", ring: "border-cyan/50 text-cyan" },
+  "Security Guild": { label: "Security", dot: "bg-red", ring: "border-red/50 text-red" },
+  "AI Systems Guild": { label: "AI Systems", dot: "bg-amber", ring: "border-amber/50 text-amber" },
+};
+const laneOf = (w) => lanes[w.tags.find((t) => lanes[t])] || lanes.core;
+
 export function Roadmap() {
-  const tagStyle = (t) =>
-    t === "CKA" || t === "CKAD"
-      ? "border-cyan/40 text-cyan"
-      : t === "Security+"
-      ? "border-red/40 text-red"
-      : t.endsWith("Guild")
-      ? "border-amber/40 text-amber"
-      : "border-line text-dim";
+  const [active, setActive] = useState(0);
+  const phase = phases[active];
+  const weeks = roadmap.filter((w) => w.week >= phase.from && w.week <= phase.to);
+
   return (
     <section id="roadmap" className="mx-auto max-w-6xl px-5 py-24">
       <SectionHead kicker="First semester" title="A 14-week roadmap, built for certification prep.">
         Weekly workshops align to concepts from the CKAD, CKA and Security+ exams. Study support, not a guarantee;
         always check the official exam objectives.
       </SectionHead>
-      <div className="space-y-3">
-        {phases.map((p, i) => (
-          <details key={p.name} open={i === 0} className="group rounded-xl glass">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-4 sm:p-5">
-              <span>
-                <span className="block font-mono text-xs text-phos">Weeks {p.from}–{p.to}</span>
-                <span className="block text-lg font-semibold">{p.name}</span>
-                <span className="block text-sm text-dim">{p.summary}</span>
-              </span>
-              <span className="font-mono text-xl text-phos transition group-open:rotate-45">+</span>
-            </summary>
-            <ol className="grid gap-x-8 gap-y-5 border-t border-white/10 p-4 sm:p-5 md:grid-cols-2">
-              {roadmap.filter((w) => w.week >= p.from && w.week <= p.to).map((w) => (
-                <li key={w.week} className="flex gap-4">
-                  <div className="flex h-11 w-11 shrink-0 flex-col items-center justify-center rounded-lg border border-phos/30 bg-phos/10 font-mono">
-                    <span className="text-[9px] leading-none text-dim">WK</span>
-                    <span className="text-lg font-bold leading-none text-phos">{w.week}</span>
-                  </div>
-                  <div className="min-w-0">
-                    <h3 className="font-semibold">{w.title}</h3>
-                    <p className="mt-0.5 text-sm text-dim">{w.desc}</p>
-                    <div className="mt-2.5 flex flex-wrap gap-1.5">
-                      {w.tags.map((t) => (
-                        <span key={t} className={`rounded border px-1.5 py-0.5 font-mono text-[10px] ${tagStyle(t)}`}>{t}</span>
-                      ))}
-                    </div>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </details>
-        ))}
+
+      <div className="rounded-2xl glass p-4 sm:p-7">
+        {/* Semester bar: one block per week, grouped by phase. Tap a phase to open it. */}
+        <div className="flex gap-2" role="group" aria-label="Semester phases">
+          {phases.map((p, i) => {
+            const on = i === active;
+            return (
+              <button
+                key={p.name}
+                type="button"
+                aria-pressed={on}
+                onClick={() => setActive(i)}
+                style={{ flexGrow: p.to - p.from + 1 }}
+                className={`min-w-[4.75rem] basis-0 rounded-lg border p-2 text-left transition sm:p-3 ${on ? "border-phos/50 bg-white/10" : "border-transparent hover:bg-white/5"}`}
+              >
+                <span className="flex gap-1" aria-hidden>
+                  {roadmap.filter((w) => w.week >= p.from && w.week <= p.to).map((w) => (
+                    <span key={w.week} className={`h-2 flex-1 rounded-full ${laneOf(w).dot} ${on ? "" : "opacity-35"}`} />
+                  ))}
+                </span>
+                <span className={`mt-2 block text-xs font-semibold sm:text-base ${on ? "text-text" : "text-dim"}`}>{p.name}</span>
+                <span className="block font-mono text-[10px] text-dim sm:text-xs">Wk {p.from}–{p.to}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-xs text-dim">
+          {Object.values(lanes).map((l) => (
+            <li key={l.label} className="flex items-center gap-1.5">
+              <span className={`h-2 w-2 rounded-full ${l.dot}`} />
+              {l.label}
+            </li>
+          ))}
+        </ul>
+
+        <p className="mt-6 border-t border-white/10 pt-5 text-dim">{phase.summary}</p>
+
+        <div className="mt-5">
+          <Road
+            items={weeks.map((w) => ({ w, lane: laneOf(w), certs: w.tags.filter((t) => t !== "Core" && !lanes[t]) }))}
+          />
+        </div>
       </div>
       <p className="mt-6 font-mono text-xs text-dim">
         CKA, CKAD and Security+ are credentials owned by their respective organizations. Five Nines is not affiliated with or endorsed by them.
