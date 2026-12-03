@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Reveal from "./Reveal";
 import CountUp from "./CountUp";
+import Road from "./Road";
 import LabDashboard from "./LabDashboard";
 import { tracks, roadmap, officers, neighbors, faq } from "../data";
 
@@ -197,33 +198,11 @@ export function Roadmap() {
 
         <p className="mt-6 border-t border-white/10 pt-5 text-dim">{phase.summary}</p>
 
-        <ol className="mt-5">
-          {weeks.map((w, i) => {
-            const lane = laneOf(w);
-            const certs = w.tags.filter((t) => t !== "Core" && !lanes[t]);
-            return (
-              <li key={w.week} className="relative flex gap-4 pb-6 last:pb-0">
-                {i < weeks.length - 1 && <span className="absolute bottom-0 left-5 top-10 w-px bg-white/15" aria-hidden />}
-                <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 bg-ink font-mono font-bold ${lane.ring}`}>
-                  <span className="sr-only">Week </span>
-                  {w.week}
-                </span>
-                <div className="min-w-0 pt-1">
-                  <h3 className="flex flex-wrap items-center gap-x-2 gap-y-1 font-semibold">
-                    {w.title}
-                    {certs.map((t) => (
-                      <span key={t} className="rounded border border-white/20 px-1.5 py-0.5 font-mono text-[10px] font-normal text-dim">{t}</span>
-                    ))}
-                  </h3>
-                  <p className="mt-0.5 text-sm text-dim">
-                    <span className="sr-only">{lane.label}: </span>
-                    {w.desc}
-                  </p>
-                </div>
-              </li>
-            );
-          })}
-        </ol>
+        <div className="mt-5">
+          <Road
+            items={weeks.map((w) => ({ w, lane: laneOf(w), certs: w.tags.filter((t) => t !== "Core" && !lanes[t]) }))}
+          />
+        </div>
       </div>
       <p className="mt-6 font-mono text-xs text-dim">
         CKA, CKAD and Security+ are credentials owned by their respective organizations. Five Nines is not affiliated with or endorsed by them.
