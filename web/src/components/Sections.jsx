@@ -23,7 +23,7 @@ export function SectionHead({ kicker, title, children }) {
 export function Stats() {
   const items = [
     ["5m 16s", "of downtime per year at 99.999% availability"],
-    ["1 + 3", "a shared Core and three specialty SIGs"],
+    ["1 + 3", "a shared Core and three specialty Guilds"],
     ["14 wks", "of workshops in the first semester"],
     ["0", "experience required to start"],
   ];
@@ -67,13 +67,13 @@ export function Mission() {
 }
 
 export function Tracks() {
-  const [core, ...sigs] = tracks;
+  const [core, ...guilds] = tracks;
   const c = tone[core.color];
   return (
     <section id="tracks" className="border-t border-white/10 bg-black/20">
       <div className="mx-auto max-w-6xl px-5 py-24">
         <SectionHead kicker="Structure" title="One Core. Three specialties.">
-          Everyone learns the Core. Then pick a SIG (or work across all three) and build projects that go on your
+          Everyone learns the Core. Then pick a Guild (or work across all three) and build projects that go on your
           resume.
         </SectionHead>
 
@@ -93,7 +93,7 @@ export function Tracks() {
         </Reveal>
 
         <div className="relative mt-5 grid gap-5 md:grid-cols-3">
-          {sigs.map((s, i) => {
+          {guilds.map((s, i) => {
             const t = tone[s.color];
             return (
               <Reveal key={s.id} delay={i * 90} className="rounded-xl glass p-6">
@@ -120,7 +120,7 @@ export function Roadmap() {
       ? "border-cyan/40 text-cyan"
       : t === "Security+"
       ? "border-red/40 text-red"
-      : t.startsWith("SIG")
+      : t.endsWith("Guild")
       ? "border-amber/40 text-amber"
       : "border-line text-dim";
   return (

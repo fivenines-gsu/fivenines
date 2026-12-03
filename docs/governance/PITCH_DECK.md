@@ -11,14 +11,14 @@ GSU has strong groups for general software, hackathons, game design and esports.
 
 ## What Five Nines is
 
-A hands-on engineering society built as **a Core plus three SIGs**:
+A hands-on engineering society built as **a Core plus three Guilds**:
 
 | | Focus |
 |---|---|
 | **Core (everyone)** | Linux, Docker, Kubernetes, networking, cloud deployment |
-| **SIG 1: Platform & Cloud** | Orchestration, Terraform / IaC, high-availability clusters, SRE |
-| **SIG 2: DevSecOps & Defense** | Cluster hardening, zero-trust networking, vulnerability scanning, Red vs. Blue |
-| **SIG 3: AI & HPC Systems** | Model serving, GPU/CPU inference, low-latency compute |
+| **Platform Guild: Platform & Cloud** | Orchestration, Terraform / IaC, high-availability clusters, SRE |
+| **Security Guild: Security & Defense** | Cluster hardening, zero-trust networking, vulnerability scanning, Red vs. Blue |
+| **AI Systems Guild: AI & HPC Systems** | Model serving, GPU/CPU inference, low-latency compute |
 
 **How we learn:** applied labs on real running services, including game-server benchmarks for load testing, telemetry and defense. First-semester workshops are paced so members can prepare for entry-level industry certifications (for example CKAD, CKA and Security+) alongside the labs.
 
@@ -44,10 +44,10 @@ A hands-on engineering society built as **a Core plus three SIGs**:
 
 **Open founding officer roles:**
 1. President (Core / Kubernetes lead): *filled by the founder*
-2. VP of DevSecOps (PIN Secondary Contact)
-3. VP of AI Infrastructure
+2. Head of Security (PIN Secondary Contact)
+3. Head of AI Systems
 4. Treasurer (PIN Financial Contact)
-5. Director of Community & Labs
+5. Head of Community & Labs
 
 **Interested?** `[TBD: Interest form URL or email]`
 

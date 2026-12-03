@@ -100,5 +100,5 @@ docker compose down -v
 | Compose, images, ports, volumes | Docker and Kubernetes weeks |
 | UDP vs TCP, packet types, rate limits | Networking and Security weeks |
 | Prometheus and Grafana | Observability and SRE |
-| Non-root, capabilities, read-only FS | Cluster hardening, DevSecOps SIG |
+| Non-root, capabilities, read-only FS | Cluster hardening, Security Guild |
 | Latency percentiles under load | Reliability and MLOps inference weeks |
