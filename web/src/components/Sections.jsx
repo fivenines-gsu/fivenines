@@ -201,7 +201,7 @@ export function Labs() {
   ];
   return (
     <section id="labs" className="border-t border-white/10 bg-black/20">
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 py-24 lg:grid-cols-2 lg:items-center">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-5 py-24 lg:grid-cols-2 lg:items-center">
         <div>
           <SectionHead kicker="Applied labs" title="Learn on services that push back.">
             Multiplayer game servers are one of the toughest, most honest benchmarks in infrastructure: spiky load,
