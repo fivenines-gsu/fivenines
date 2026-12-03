@@ -37,11 +37,16 @@ body {
   mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
 }
 
+/* In a layer so the `fixed` / `absolute` utilities can override it. */
+@layer base {
+  .glass,
+  .glass-bar { position: relative; }
+}
+
 /* liquid glass: mostly clear, light blur, bright rim; Chromium also bends
    the backdrop through an SVG displacement filter (see App.jsx) */
 .glass,
 .glass-bar {
-  position: relative;
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.012) 50%, rgba(255, 255, 255, 0.04));
   border: 1px solid rgba(255, 255, 255, 0.2);
   -webkit-backdrop-filter: blur(6px) saturate(160%) brightness(1.08);

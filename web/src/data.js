@@ -60,7 +60,7 @@ export const officers = [
   { role: "President", focus: "Core cloud and Kubernetes lead; leads the Platform Guild", status: "Open" },
   { role: "Head of Security", focus: "Leads the Security Guild; PIN secondary contact", status: "Founder" },
   { role: "Head of AI Systems", focus: "Leads the AI Systems Guild; compute and docs", status: "Open" },
-  { role: "Treasurer", focus: "Budget and records; PIN financial contact", status: "Open" },
+  { role: "Treasurer", focus: "Budget and records; PIN financial contact", status: "Filled" },
   { role: "Head of Community & Labs", focus: "Workshops, recruiting and the lab repo", status: "Open" },
 ];
 

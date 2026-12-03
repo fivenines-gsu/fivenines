@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const links = [
   ["Mission", "#mission"],
@@ -11,6 +11,21 @@ const links = [
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("");
+
+  // Highlight the section currently crossing the upper part of the screen.
+  useEffect(() => {
+    const onScroll = () => {
+      let current = "";
+      for (const el of document.querySelectorAll("main > section[id]")) {
+        if (el.getBoundingClientRect().top <= window.innerHeight * 0.35) current = `#${el.id}`;
+      }
+      setActive(current);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   return (
     <header className="fixed inset-x-0 top-0 z-50 glass-bar">
       <nav className="mx-auto flex h-14 max-w-6xl items-center justify-between px-5">
@@ -22,7 +37,7 @@ export default function Nav() {
         <ul className="hidden items-center gap-6 text-sm text-dim md:flex">
           {links.map(([label, href]) => (
             <li key={href}>
-              <a href={href} className="transition hover:text-text">{label}</a>
+              <a href={href} aria-current={active === href ? "true" : undefined} className={`transition hover:text-text ${active === href ? "text-phos" : ""}`}>{label}</a>
             </li>
           ))}
           <li>
